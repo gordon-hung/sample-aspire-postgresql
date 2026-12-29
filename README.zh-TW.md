@@ -1,6 +1,6 @@
-# ghlearning-aspire-postgresql-sample
+# sample-aspire-postgresql
 
-[![.NET](https://github.com/gordon-hung/ghlearning-aspire-postgresql-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-postgresql-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-postgresql-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-postgresql-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-postgresql-sample)
+[![.NET](https://github.com/gordon-hung/sample-aspire-postgresql/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-postgresql/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-postgresql) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-postgresql/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-postgresql)
 
 [English](README.md) | **繁體中文**
 
@@ -19,12 +19,12 @@
 
 | 專案 | 職責 |
 |---|---|
-| `Aspire.PostgreSQLSample.AppHost` | Aspire app host。加入 `postgresdb` 伺服器（含 pgAdmin）與 `NpgsqlConnection` 資料庫，並以 `AddDotnetProject` 加入 RESTful 專案。`username`、`password` 參數來自 `appsettings.json`（本機開發用值）。 |
-| `Aspire.PostgreSQLSample.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
-| `Aspire.PostgreSQLSample.MigrationEntry` | `PostgresContext`、`dbo.users` 實體設定與 EF Core migration。 |
-| `Aspire.PostgreSQLSample.RESTful` | Web API。套用 migration、建立 `Gordon_Hung`，並透過 MediatR 提供 `UsersController`。 |
-| `Aspire.PostgreSQLSample.Core` | 應用層：MediatR handler 以及 repository、雜湊、id 產生器抽象。 |
-| `Aspire.PostgreSQLSample.Repositories` | EF Core `UserRepository`、BCrypt `PasswordHasher` 與 36 進位 `UserIdGenerator`。 |
+| `SampleAspirePostgreSQL.AppHost` | Aspire app host。加入 `postgresdb` 伺服器（含 pgAdmin）與 `NpgsqlConnection` 資料庫，並以 `AddDotnetProject` 加入 RESTful 專案。`username`、`password` 參數來自 `appsettings.json`（本機開發用值）。 |
+| `SampleAspirePostgreSQL.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
+| `SampleAspirePostgreSQL.MigrationEntry` | `PostgresContext`、`dbo.users` 實體設定與 EF Core migration。 |
+| `SampleAspirePostgreSQL.RESTful` | Web API。套用 migration、建立 `Gordon_Hung`，並透過 MediatR 提供 `UsersController`。 |
+| `SampleAspirePostgreSQL.Core` | 應用層：MediatR handler 以及 repository、雜湊、id 產生器抽象。 |
+| `SampleAspirePostgreSQL.Repositories` | EF Core `UserRepository`、BCrypt `PasswordHasher` 與 36 進位 `UserIdGenerator`。 |
 | `*.UnitTest` | Core、Repositories（EF Core InMemory，並檢查 migration 與執行時期模型一致）與 RESTful controller 的單元測試，不需要 PostgreSQL 伺服器。 |
 
 ## API
@@ -45,13 +45,13 @@
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project Aspire.PostgreSQLSample.AppHost
+dotnet run --project SampleAspirePostgreSQL.AppHost
 ```
 
-新增 migration（需要 `dotnet-ef` 工具；design-time factory 會從 `Aspire.PostgreSQLSample.MigrationEntry/appsettings.json` 讀取 `ConnectionStrings:NpgsqlConnection`）：
+新增 migration（需要 `dotnet-ef` 工具；design-time factory 會從 `SampleAspirePostgreSQL.MigrationEntry/appsettings.json` 讀取 `ConnectionStrings:NpgsqlConnection`）：
 
 ```bash
-dotnet ef migrations add <Name> --project Aspire.PostgreSQLSample.MigrationEntry
+dotnet ef migrations add <Name> --project SampleAspirePostgreSQL.MigrationEntry
 ```
 
 ## 給 AI 代理

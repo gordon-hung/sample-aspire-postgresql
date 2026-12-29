@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-aspire-postgresql-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-aspire-postgresql**.
 
 ## Read the README first
 
@@ -15,19 +15,19 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-aspire-postgresql-sample`
-- Solution: `Aspire.PostgreSQLSample.sln`
+- GitHub: `gordon-hung/sample-aspire-postgresql`
+- Solution: `SampleAspirePostgreSQL.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Projects:
-  - `Aspire.PostgreSQLSample.AppHost/Aspire.PostgreSQLSample.AppHost.csproj` (Aspire app host)
-  - `Aspire.PostgreSQLSample.Core.UnitTest/Aspire.PostgreSQLSample.Core.UnitTest.csproj` (tests)
-  - `Aspire.PostgreSQLSample.Core/Aspire.PostgreSQLSample.Core.csproj` (library)
-  - `Aspire.PostgreSQLSample.MigrationEntry/Aspire.PostgreSQLSample.MigrationEntry.csproj` (library)
-  - `Aspire.PostgreSQLSample.RESTful.UnitTest/Aspire.PostgreSQLSample.RESTful.UnitTest.csproj` (tests)
-  - `Aspire.PostgreSQLSample.RESTful/Aspire.PostgreSQLSample.RESTful.csproj` (web)
-  - `Aspire.PostgreSQLSample.Repositories.UnitTest/Aspire.PostgreSQLSample.Repositories.UnitTest.csproj` (tests)
-  - `Aspire.PostgreSQLSample.Repositories/Aspire.PostgreSQLSample.Repositories.csproj` (library)
-  - `Aspire.PostgreSQLSample.ServiceDefaults/Aspire.PostgreSQLSample.ServiceDefaults.csproj` (library)
+  - `SampleAspirePostgreSQL.AppHost/SampleAspirePostgreSQL.AppHost.csproj` (Aspire app host)
+  - `SampleAspirePostgreSQL.Core.UnitTest/SampleAspirePostgreSQL.Core.UnitTest.csproj` (tests)
+  - `SampleAspirePostgreSQL.Core/SampleAspirePostgreSQL.Core.csproj` (library)
+  - `SampleAspirePostgreSQL.MigrationEntry/SampleAspirePostgreSQL.MigrationEntry.csproj` (library)
+  - `SampleAspirePostgreSQL.RESTful.UnitTest/SampleAspirePostgreSQL.RESTful.UnitTest.csproj` (tests)
+  - `SampleAspirePostgreSQL.RESTful/SampleAspirePostgreSQL.RESTful.csproj` (web)
+  - `SampleAspirePostgreSQL.Repositories.UnitTest/SampleAspirePostgreSQL.Repositories.UnitTest.csproj` (tests)
+  - `SampleAspirePostgreSQL.Repositories/SampleAspirePostgreSQL.Repositories.csproj` (library)
+  - `SampleAspirePostgreSQL.ServiceDefaults/SampleAspirePostgreSQL.ServiceDefaults.csproj` (library)
 
 ## Build and test
 

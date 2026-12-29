@@ -1,6 +1,6 @@
-# ghlearning-aspire-postgresql-sample
+# sample-aspire-postgresql
 
-[![.NET](https://github.com/gordon-hung/ghlearning-aspire-postgresql-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-postgresql-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-postgresql-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-postgresql-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-postgresql-sample)
+[![.NET](https://github.com/gordon-hung/sample-aspire-postgresql/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-postgresql/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-postgresql) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-postgresql/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-postgresql)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -19,12 +19,12 @@ A .NET Aspire sample that stores users in **PostgreSQL** through the Aspire Post
 
 | Project | Responsibility |
 |---|---|
-| `Aspire.PostgreSQLSample.AppHost` | Aspire app host. Adds the `postgresdb` server (with pgAdmin) and the `NpgsqlConnection` database, then the RESTful project with `AddDotnetProject`. The `username` and `password` parameters come from `appsettings.json` (local development values). |
-| `Aspire.PostgreSQLSample.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
-| `Aspire.PostgreSQLSample.MigrationEntry` | `PostgresContext`, the `dbo.users` entity configuration and the EF Core migrations. |
-| `Aspire.PostgreSQLSample.RESTful` | Web API. Applies migrations, seeds `Gordon_Hung` and serves `UsersController` through MediatR. |
-| `Aspire.PostgreSQLSample.Core` | Application layer: MediatR handlers and the repository, hasher and id generator abstractions. |
-| `Aspire.PostgreSQLSample.Repositories` | EF Core `UserRepository`, BCrypt `PasswordHasher` and base-36 `UserIdGenerator`. |
+| `SampleAspirePostgreSQL.AppHost` | Aspire app host. Adds the `postgresdb` server (with pgAdmin) and the `NpgsqlConnection` database, then the RESTful project with `AddDotnetProject`. The `username` and `password` parameters come from `appsettings.json` (local development values). |
+| `SampleAspirePostgreSQL.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
+| `SampleAspirePostgreSQL.MigrationEntry` | `PostgresContext`, the `dbo.users` entity configuration and the EF Core migrations. |
+| `SampleAspirePostgreSQL.RESTful` | Web API. Applies migrations, seeds `Gordon_Hung` and serves `UsersController` through MediatR. |
+| `SampleAspirePostgreSQL.Core` | Application layer: MediatR handlers and the repository, hasher and id generator abstractions. |
+| `SampleAspirePostgreSQL.Repositories` | EF Core `UserRepository`, BCrypt `PasswordHasher` and base-36 `UserIdGenerator`. |
 | `*.UnitTest` | Unit tests for Core, Repositories (EF Core InMemory, plus a check that the migrations match the runtime model) and the RESTful controllers. No PostgreSQL server is needed. |
 
 ## API
@@ -45,13 +45,13 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and a contai
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project Aspire.PostgreSQLSample.AppHost
+dotnet run --project SampleAspirePostgreSQL.AppHost
 ```
 
-To add a migration (requires the `dotnet-ef` tool; the design-time factory reads `ConnectionStrings:NpgsqlConnection` from `Aspire.PostgreSQLSample.MigrationEntry/appsettings.json`):
+To add a migration (requires the `dotnet-ef` tool; the design-time factory reads `ConnectionStrings:NpgsqlConnection` from `SampleAspirePostgreSQL.MigrationEntry/appsettings.json`):
 
 ```bash
-dotnet ef migrations add <Name> --project Aspire.PostgreSQLSample.MigrationEntry
+dotnet ef migrations add <Name> --project SampleAspirePostgreSQL.MigrationEntry
 ```
 
 ## For AI agents

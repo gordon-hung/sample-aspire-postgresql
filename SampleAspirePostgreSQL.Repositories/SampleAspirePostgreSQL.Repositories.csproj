@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SampleAspirePostgreSQL.Repositories.UnitTest" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SampleAspirePostgreSQL.Core\SampleAspirePostgreSQL.Core.csproj" />
+    <ProjectReference Include="..\SampleAspirePostgreSQL.MigrationEntry\SampleAspirePostgreSQL.MigrationEntry.csproj" />
+  </ItemGroup>
+
+</Project>
