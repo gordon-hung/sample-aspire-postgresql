@@ -4,7 +4,7 @@ namespace SampleAspirePostgreSQL.Repositories;
 internal class UserIdGenerator(
 	TimeProvider timeProvider) : IUserIdGenerator
 {
-	private static object instance = new object();
+	private static readonly object instance = new object();
 	public string NewId()
 	{
 		lock (instance)
