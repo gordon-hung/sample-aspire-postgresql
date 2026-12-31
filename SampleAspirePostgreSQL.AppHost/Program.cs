@@ -12,4 +12,4 @@ builder.AddDotnetProject("sample-aspire-postgresql-restful", "../SampleAspirePos
 	.WithReference(postgresdb)
 	.WaitFor(postgresdb);
 
-builder.Build().Run();
+await builder.Build().RunAsync().ConfigureAwait(false);

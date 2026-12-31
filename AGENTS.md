@@ -55,5 +55,5 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - MediatR stays on 12.5.0, the last Apache-2.0 release. Do not upgrade to 13+ (commercial licence).
 - Unit tests must not need a running database or container; fake client interfaces with NSubstitute.
 - Handlers and repository implementations are `internal`; test projects see them through `InternalsVisibleTo` (plus `DynamicProxyGenAssembly2` for NSubstitute).
-- The RESTful app registers `PostgresContext` with `AddNpgsqlDbContext(..., configureDbContextOptions: o => o.UseSnakeCaseNamingConvention())` so the runtime model matches the migrations. EF Core 9+ throws on `Database.Migrate()` when there are pending model changes; `MigrationsUnitTest` guards this. After changing entities, add a migration.
+- The RESTful app registers `PostgresContext` with `AddNpgsqlDbContext(..., configureDbContextOptions: o => o.UseSnakeCaseNamingConvention())` so the runtime model matches the migrations. EF Core 9+ throws on `Database.MigrateAsync()` when there are pending model changes; `MigrationsUnitTest` guards this. After changing entities, add a migration.
 - `Microsoft.EntityFrameworkCore.Relational` is referenced explicitly in MigrationEntry to keep all EF Core assemblies on the same version.

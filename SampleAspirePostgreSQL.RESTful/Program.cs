@@ -42,7 +42,7 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
 	var context = scope.ServiceProvider.GetRequiredService<PostgresContext>();
-	context.Database.Migrate();
+	await context.Database.MigrateAsync().ConfigureAwait(false);
 }
 
 using (var scope = app.Services.CreateScope())
@@ -55,4 +55,4 @@ using (var scope = app.Services.CreateScope())
 	await mediator.Send(new UserAddRequest(username, password), cts.Token).ConfigureAwait(false);
 }
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

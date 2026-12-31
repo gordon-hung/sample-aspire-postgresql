@@ -71,22 +71,24 @@ public class StartupTests
 		.AddSingleton(_repository));
 
 	/// <summary>
-	/// Records Database.Migrate() instead of opening a connection.
+	/// Records Database.MigrateAsync() instead of opening a connection.
 	/// </summary>
 	private sealed class RecordingMigrator : IMigrator
 	{
 		public static AsyncLocal<StrongBox<int>?> MigrateCalls { get; } = new();
 
 		public void Migrate(string? targetMigration)
+			=> throw new NotSupportedException();
+
+		public Task MigrateAsync(string? targetMigration, CancellationToken cancellationToken = default)
 		{
 			if (MigrateCalls.Value is { } calls)
 			{
 				calls.Value++;
 			}
-		}
 
-		public Task MigrateAsync(string? targetMigration, CancellationToken cancellationToken = default)
-			=> throw new NotSupportedException();
+			return Task.CompletedTask;
+		}
 
 		public string GenerateScript(string? fromMigration = null, string? toMigration = null, MigrationsSqlGenerationOptions options = MigrationsSqlGenerationOptions.Default)
 			=> throw new NotSupportedException();

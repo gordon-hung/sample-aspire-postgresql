@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\SampleAspirePostgreSQL.AppHost\SampleAspirePostgreSQL.AppHost.csproj" />
     <ProjectReference Include="..\SampleAspirePostgreSQL.RESTful\SampleAspirePostgreSQL.RESTful.csproj" />
   </ItemGroup>
 
